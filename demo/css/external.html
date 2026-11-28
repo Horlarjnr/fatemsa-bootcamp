@@ -9,20 +9,61 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>External CSS</h1>
-  <p class="muted">Way 3 of 3. This page has NO style code in it. Open style.css to see the rules.</p>
+  <div class="container animate-fade-in">
+    <h1>External CSS</h1>
+    <p class="muted">Way 3 of 3. This page has NO style code in it. Open style.css to see the rules.</p>
 
-  <!-- FLEXBOX: the cards sit in a row and wrap onto new lines. -->
-  <div class="row">
-    <div class="card"><h2>Session 1</h2><p class="muted">Saturday</p><p>How the web works.</p></div>
-    <div class="card"><h2>Session 2</h2><p class="muted">Sunday</p><p>HTML and CSS.</p></div>
-    <div class="card"><h2>Session 3</h2><p class="muted">Saturday</p><p>JavaScript basics.</p></div>
-  </div>
+    <!-- AVATARS & TRANSITIONS -->
+    <h2>Avatars & Micro-interactions</h2>
+    <div class="image-showcase">
+      <img class="avatar animate-pulse" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar 1">
+      <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Avatar 2">
+      <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="Avatar 3">
+    </div>
 
-  <!-- GRID: rows AND columns. Resize the window to see it change. -->
-  <h2>CSS Grid</h2>
-  <div class="grid">
-    <div class="tile">HTML</div><div class="tile">CSS</div><div class="tile">JS</div><div class="tile">React</div>
+    <!-- FLEXBOX & CARDS WITH IMAGES AND HOVER TRANSITIONS -->
+    <h2>Course Sessions (Cards & Transitions)</h2>
+    <div class="row">
+      <div class="card animate-float">
+        <img class="card-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&auto=format&fit=crop&q=80" alt="Web Dev">
+        <span class="badge badge-accent">Session 1</span>
+        <h2>How Web Works</h2>
+        <p class="muted">Saturday</p>
+        <p>Understanding browsers, HTTP, and web architecture.</p>
+        <a href="#" class="btn btn-primary">Learn More</a>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&auto=format&fit=crop&q=80" alt="HTML CSS">
+        <span class="badge">Session 2</span>
+        <h2>HTML & CSS</h2>
+        <p class="muted">Sunday</p>
+        <p>Mastering layout, styling, animations, and responsive design.</p>
+        <a href="#" class="btn btn-outline">Explore</a>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&auto=format&fit=crop&q=80" alt="JavaScript">
+        <span class="badge">Session 3</span>
+        <h2>JavaScript Basics</h2>
+        <p class="muted">Next Week</p>
+        <p>Interactive DOM manipulation and events.</p>
+        <a href="#" class="btn btn-outline">Preview</a>
+      </div>
+    </div>
+
+    <!-- GRID & ANIMATED HOVER TILES -->
+    <h2>CSS Grid Topics</h2>
+    <div class="grid">
+      <div class="tile">HTML5</div>
+      <div class="tile">CSS3</div>
+      <div class="tile">Flexbox</div>
+      <div class="tile">CSS Grid</div>
+      <div class="tile">Keyframes</div>
+      <div class="tile">Transitions</div>
+      <div class="tile">Variables</div>
+      <div class="tile">Responsive</div>
+    </div>
   </div>
 </body>
 </html>

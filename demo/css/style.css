@@ -1,32 +1,266 @@
-/* FILE: 02-css/style.css | SESSION 2 | TEACHES: external CSS, variables, flexbox, grid, media queries. */
+/* FILE: 02-css/style.css | SESSION 2 | TEACHES: external CSS, variables, flexbox, grid, media queries, transitions, animations, images. */
 
-/* THE CASCADE IN PLAIN WORDS (which rule wins?):
-   1. Inline styles (style="") win over everything.
-   2. Otherwise the MORE SPECIFIC selector wins (id beats class, class beats element).
-   3. If they are equally specific, the rule written LATER wins. */
-
-/* CSS VARIABLES: define a value once, reuse it everywhere. TRY THIS (live): change --accent. */
+/* CSS VARIABLES: define values once, reuse them everywhere. */
 :root {
-  --accent: #0B5FFF;
-  --ink: #111111;
-  --grey: #555555;
+  --primary: #0B5FFF;
+  --primary-hover: #0848c4;
+  --secondary: #7928CA;
+  --accent: #FF0080;
+  --success: #10B981;
+  --ink: #111827;
+  --grey: #6B7280;
+  --light-grey: #F3F4F6;
+  --border: #E5E7EB;
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+  --transition-fast: all 0.2s ease-in-out;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body { font-family: system-ui, Arial, sans-serif; font-size: 18px; background: #f6f8fc; padding: 32px; color: var(--ink); }
-.muted { color: var(--grey); margin: 0 0 12px; }
+* {
+  box-sizing: border-box;
+}
 
-.card { background: #ffffff; border: 1px solid #d5dae3; border-radius: 12px; padding: 20px; width: 260px; }
-.card h2 { margin: 0 0 6px; color: var(--accent); }
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  padding: 40px 20px;
+  margin: 0;
+  color: var(--ink);
+}
 
-/* FLEXBOX: display:flex lines children up in a row. gap = space between. flex-wrap lets them drop to the next line. */
-.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
 
-/* GRID: 4 equal columns. 1fr means "one share of the space". */
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 600px; }
-.tile { background: var(--accent); color: #fff; padding: 20px; text-align: center; border-radius: 10px; font-weight: bold; }
+h1, h2, h3 {
+  color: var(--ink);
+  line-height: 1.25;
+}
 
-/* MEDIA QUERY: these rules only apply when the screen is 600px wide or less (phones). */
-@media (max-width: 600px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }  /* 2 columns on phones */
-  .card { width: 100%; }
+.muted {
+  color: var(--grey);
+  margin: 0 0 16px;
+}
+
+/* BUTTONS & TRANSITIONS */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  /* cursor: pointer; */
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-full);
+  background: var(--light-grey);
+  color: var(--grey);
+}
+
+.badge-accent {
+  background: rgba(127, 50, 88, 0.1);
+  color: var(--accent);
+}
+
+/* CARDS & HOVER EFFECTS */
+.card {
+  background: var(--white);
+  border: 50px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  width: 280px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: #cbd5e1;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  color: var(--primary);
+}
+
+/* IMAGE CONCEPTS & RESPONSIVE IMAGES */
+.image-showcase {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: calc(var(--radius-md) - 4px);
+  margin-bottom: 16px;
+  transition: var(--transition-smooth);
+}
+
+.card:hover .card-img {
+  transform: scale(1.03);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+.avatar:hover {
+  transform: scale(1.1) rotate(4deg);
+  border-color: var(--accent);
+}
+
+/* FLEXBOX */
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin-bottom: 32px;
+}
+
+.tile {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--white);
+  padding: 24px 16px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.tile:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.1);
+}
+
+/* ANIMATIONS & KEYFRAMES */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(11, 95, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(11, 95, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(11, 95, 255, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulseGlow 2s infinite;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  body {
+    padding: 20px 12px;
+  }
 }
